@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/rpa-registration-payload.json",
+  "title": "RPA Registration Request Payload",
+  "description": "Payload enviado por el middleware del Chatbot de WhatsApp al webhook/trigger del bot RPA para registrar un nuevo usuario en la plataforma de juegos.",
+  "type": "object",
+  "required": ["requestId", "timestamp", "source", "callbackUrl", "platform", "user", "metadata"],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Identificador único de la solicitud (UUID v4). El RPA debe devolverlo tal cual en su callback."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Fecha/hora ISO 8601 en que se generó la solicitud."
+    },
+    "source": {
+      "type": "string",
+      "const": "whatsapp-bot"
+    },
+    "callbackUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL del middleware a la que el RPA debe hacer POST con el resultado final."
+    },
+    "platform": {
+      "type": "string",
+      "description": "Nombre de la plataforma de juegos destino del registro."
+    },
+    "user": {
+      "type": "object",
+      "required": ["fullName", "documentId", "email", "phone"],
+      "properties": {
+        "fullName": { "type": "string", "minLength": 5, "maxLength": 80 },
+        "documentId": { "type": "string", "pattern": "^[0-9]{7,10}$" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string", "pattern": "^\\+[0-9]{8,15}$" }
+      },
+      "additionalProperties": false
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["whatsappJid", "channel"],
+      "properties": {
+        "whatsappJid": {
+          "type": "string",
+          "description": "Identificador de WhatsApp del usuario (ej. 51987654321@s.whatsapp.net)."
+        },
+        "channel": {
+          "type": "string",
+          "const": "whatsapp"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
